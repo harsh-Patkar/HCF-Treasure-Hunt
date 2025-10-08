@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCF Treasure Hunt - Interactive Learning Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🏴‍☠️ HCF Treasure Hunt</h1>
+            <p>Find the Highest Common Factor to unlock the treasure chest!</p>
+            <div class="score-board">
+                <span>Gold Coins: <span id="score">0</span></span>
+                <span>Island: <span id="level">1</span></span>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <!-- Tutorial Section -->
+            <div id="tutorial" class="tutorial-section">
+                <h2>🏴‍☠️ Pirate Training</h2>
+                <p>Ahoy matey! Let's discover treasure together. Click the treasure chests to find the secret numbers!</p>
+                
+                <div class="treasure-discovery">
+                    <h3>🗺️ Treasure Map: Find the Golden Key</h3>
+                    <p>Two treasure chests contain these numbers: <strong>12</strong> and <strong>18</strong></p>
+                    <p>Click on the locks to see which keys can open them!</p>
+                    
+                    <div class="treasure-chests">
+                        <div class="chest" id="chest-12">
+                            <div class="chest-header">💰 Chest 12</div>
+                            <div class="chest-locks">
+                                <div class="lock revealed" data-key="1">🔑1</div>
+                                <div class="lock clickable" data-key="2" data-chest="12">🔒</div>
+                                <div class="lock clickable" data-key="3" data-chest="12">🔒</div>
+                                <div class="lock clickable" data-key="4" data-chest="12">🔒</div>
+                                <div class="lock clickable" data-key="6" data-chest="12">🔒</div>
+                                <div class="lock revealed" data-key="12">🔑12</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chest" id="chest-18">
+                            <div class="chest-header">💰 Chest 18</div>
+                            <div class="chest-locks">
+                                <div class="lock revealed" data-key="1">🔑1</div>
+                                <div class="lock clickable" data-key="2" data-chest="18">🔒</div>
+                                <div class="lock clickable" data-key="3" data-chest="18">🔒</div>
+                                <div class="lock clickable" data-key="6" data-chest="18">🔒</div>
+                                <div class="lock clickable" data-key="9" data-chest="18">🔒</div>
+                                <div class="lock revealed" data-key="18">🔑18</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-discovery">
+                        <p id="key-discovery-text">Click the 🔒 locks to test different keys! Find keys that work on BOTH chests!</p>
+                        <div id="golden-keys" class="golden-display hidden">
+                            <p>🗝️ Golden keys that open BOTH chests: <span id="golden-list"></span></p>
+                            <p>The BIGGEST golden key is the HCF!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="start-game" class="btn btn-primary">Start Treasure Hunt!</button>
+            </div>
+
+            <!-- Game Section -->
+            <div id="game-area" class="game-area hidden">
+                <div class="treasure-island">
+                    <h2 id="island-title">🏝️ Treasure Island #1</h2>
+                    <p id="island-description">Two ancient scrolls contain these numbers. Find their HCF to unlock the treasure!</p>
+                </div>
+
+                <div class="scrolls-display">
+                    <div class="scroll-card">
+                        <div class="scroll-number" id="number1">12</div>
+                        <div class="scroll-label">Ancient Scroll A</div>
+                    </div>
+                    <div class="treasure-symbol">💎</div>
+                    <div class="scroll-card">
+                        <div class="scroll-number" id="number2">18</div>
+                        <div class="scroll-label">Ancient Scroll B</div>
+                    </div>
+                </div>
+
+                <div class="treasure-vault">
+                    <h3>🏴‍☠️ Pirate Vault - Test the Keys!</h3>
+                    <div class="vault-chests">
+                        <div class="vault-chest" id="vault-chest-1">
+                            <div class="chest-title">💰 Treasure <span id="vault-num1">12</span></div>
+                            <div class="key-tester">
+                                <div class="test-keys" id="keys-1">
+                                    <!-- Dynamic key slots will be created here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="vault-chest" id="vault-chest-2">
+                            <div class="chest-title">💰 Treasure <span id="vault-num2">18</span></div>
+                            <div class="key-tester">
+                                <div class="test-keys" id="keys-2">
+                                    <!-- Dynamic key slots will be created here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="treasure-map">
+                        <h4>🗺️ Treasure Map</h4>
+                        <div id="map-display">
+                            <p>Click the keys above to test them! Find keys that open BOTH treasure chests!</p>
+                        </div>
+                        <div id="shared-keys" class="treasure-found hidden">
+                            <p>🗝️ Keys that open BOTH chests: <span id="shared-list"></span></p>
+                            <p>The biggest shared key is your treasure!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="treasure-chest-section">
+                    <h3>🏴‍☠️ What's the HCF to unlock the chest?</h3>
+                    <div class="treasure-input">
+                        <input type="number" id="answer-input" placeholder="Enter the HCF" min="1">
+                        <button id="submit-answer" class="btn btn-primary">Unlock Treasure!</button>
+                    </div>
+                    <div class="hint-section">
+                        <button id="show-hint" class="btn btn-secondary">Need a Map Clue?</button>
+                        <div id="hint-text" class="hint-text hidden"></div>
+                    </div>
+                </div>
+
+                <div class="feedback-area" id="feedback-area">
+                    <!-- Feedback will appear here -->
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section hidden">
+                <h2>🎉 Treasure Master!</h2>
+                <div class="final-treasure">
+                    <p>Total Gold Coins: <span id="final-score">0</span></p>
+                    <p>Islands Explored: <span id="islands-explored">0</span></p>
+                </div>
+                <button id="play-again" class="btn btn-primary">Explore New Islands!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

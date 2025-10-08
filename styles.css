@@ -1,0 +1,888 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6b95 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.game-header {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.game-header h1 {
+    font-size: 3em;
+    color: #8b4513;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-header p {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #8b4513;
+}
+
+.game-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tutorial-section {
+    text-align: center;
+}
+
+.tutorial-section h2 {
+    color: #8b4513;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.tutorial-section p {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.tutorial-example {
+    background: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+    border-left: 5px solid #ff9a56;
+}
+
+.tutorial-example h3 {
+    color: #8b4513;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.tutorial-example h4 {
+    color: #ff9a56;
+    font-size: 1.4em;
+    margin-bottom: 20px;
+}
+
+.factors-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.factors-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.number {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #8b4513;
+    min-width: 40px;
+}
+
+.factor-boxes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.factor-box {
+    background: #f0e68c;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #8b4513;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.factor-box.highlight {
+    background: #ff9a56;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 154, 86, 0.4);
+    border-color: #ff6b95;
+}
+
+.factor-box.hcf-highlight {
+    background: #ff6b95;
+    color: white;
+    transform: scale(1.2);
+    box-shadow: 0 6px 20px rgba(255, 107, 149, 0.6);
+    border-color: #ffd700;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1.2); }
+    50% { transform: scale(1.3); }
+}
+
+.hcf-result {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #ff6b95;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 107, 149, 0.1);
+    border-radius: 10px;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff9a56, #ff6b95);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 154, 86, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 154, 86, 0.6);
+}
+
+.btn-secondary {
+    background: #fff8dc;
+    color: #8b4513;
+    border: 2px solid #f0e68c;
+}
+
+.btn-secondary:hover {
+    background: #f0e68c;
+    transform: translateY(-1px);
+}
+
+.hidden {
+    display: none;
+}
+
+.game-area {
+    text-align: center;
+}
+
+.treasure-island {
+    background: linear-gradient(135deg, #87ceeb, #98fb98);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    color: #2f4f4f;
+    position: relative;
+    overflow: hidden;
+}
+
+.treasure-island::before {
+    content: '🏝️';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 3em;
+    opacity: 0.3;
+}
+
+.treasure-island h2 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+}
+
+.treasure-island p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+.scrolls-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.scroll-card {
+    background: linear-gradient(135deg, #daa520, #b8860b);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    min-width: 150px;
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-card::before {
+    content: '📜';
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 2em;
+    opacity: 0.3;
+}
+
+.scroll-card:hover {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.scroll-number {
+    font-size: 4em;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-label {
+    font-size: 1em;
+    color: #fff8dc;
+    font-weight: 500;
+}
+
+.treasure-symbol {
+    font-size: 3em;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    50% { transform: scale(1.2) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+}
+
+.factors-exploration {
+    background: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.factors-exploration h3 {
+    color: #8b4513;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.factors-investigation {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.treasure-chest-section {
+    background: rgba(255, 154, 86, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.treasure-chest-section::before {
+    content: '🏴‍☠️';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2em;
+    opacity: 0.3;
+}
+
+.treasure-chest-section h3 {
+    color: #8b4513;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.treasure-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#answer-input {
+    padding: 15px 20px;
+    font-size: 1.2em;
+    border: 3px solid #f0e68c;
+    border-radius: 10px;
+    text-align: center;
+    width: 200px;
+    transition: all 0.3s ease;
+    background: #fff8dc;
+}
+
+#answer-input:focus {
+    outline: none;
+    border-color: #ff9a56;
+    box-shadow: 0 0 0 3px rgba(255, 154, 86, 0.2);
+}
+
+.hint-section {
+    margin-top: 20px;
+}
+
+.hint-text {
+    background: #fff3cd;
+    color: #856404;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border-left: 4px solid #ffc107;
+}
+
+.feedback-area {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.feedback-correct {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.feedback-incorrect {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.results-section {
+    text-align: center;
+    padding: 40px;
+}
+
+.results-section h2 {
+    font-size: 3em;
+    color: #8b4513;
+    margin-bottom: 30px;
+}
+
+.final-treasure {
+    background: linear-gradient(135deg, #ffd700, #ffb347);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.final-treasure p {
+    font-size: 1.5em;
+    color: #8b4513;
+    margin-bottom: 10px;
+}
+
+.tutorial-steps {
+    text-align: left;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.method-explanation {
+    background: #fff8dc;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 5px solid #ff9a56;
+}
+
+.method-explanation h4 {
+    color: #8b4513;
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.step-guide {
+    margin: 20px 0;
+}
+
+.guide-step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.step-number {
+    background: #ff9a56;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+    line-height: 1.6;
+}
+
+.step-content strong {
+    color: #8b4513;
+}
+
+.interactive-example {
+    background: #f0e68c;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 5px solid #daa520;
+}
+
+.interactive-example h4 {
+    color: #8b4513;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.practice-area {
+    text-align: center;
+}
+
+.factors-practice {
+    margin: 20px 0;
+}
+
+.factor-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.factor-input-row span {
+    font-weight: bold;
+    color: #8b4513;
+    margin-right: 10px;
+}
+
+.factor-input-row input {
+    width: 50px;
+    padding: 8px;
+    text-align: center;
+    border: 2px solid #f0e68c;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.factor-input-row input:focus {
+    outline: none;
+    border-color: #ff9a56;
+}
+
+.factor-input-row input[readonly] {
+    background: #fff8dc;
+    border-color: #ff9a56;
+}
+
+.practice-feedback {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.practice-feedback.correct {
+    background: #d4edda;
+    color: #155724;
+}
+
+.practice-feedback.incorrect {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.treasure-solving {
+    background: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.treasure-solving h3 {
+    color: #8b4513;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.step-by-step-factors {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.factor-step {
+    background: white;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
+    background: #ff9a56;
+    color: white;
+    padding: 15px 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.step-num {
+    margin-right: 10px;
+}
+
+.step-content {
+    padding: 20px;
+}
+
+.factor-work {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.division-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1em;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.division-line.factor {
+    background: #e6f3ff;
+    border: 2px solid #ff9a56;
+}
+
+.factor-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.factor-item {
+    background: #ff9a56;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.factor-item.common {
+    background: #28a745;
+}
+
+.factor-item.hcf {
+    background: #dc3545;
+    animation: pulse 1s infinite;
+}
+
+/* Interactive Tutorial Styles */
+.treasure-discovery {
+    background: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.treasure-discovery h3 {
+    color: #8b4513;
+    margin-bottom: 15px;
+}
+
+.treasure-discovery p {
+    color: #8b4513;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.treasure-chests {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.chest {
+    background: linear-gradient(135deg, #daa520, #b8860b);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    min-width: 250px;
+    box-shadow: 0 8px 25px rgba(218, 165, 32, 0.3);
+}
+
+.chest-header {
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.chest-locks {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.lock {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.lock.revealed {
+    background: rgba(255, 255, 255, 0.9);
+    color: #8b4513;
+    border-color: #daa520;
+}
+
+.lock.clickable {
+    cursor: pointer;
+    background: rgba(139, 69, 19, 0.3);
+}
+
+.lock.clickable:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.lock.golden {
+    background: #ffd700 !important;
+    color: #8b4513 !important;
+    border-color: #ff6b95 !important;
+    animation: treasure-glow 1s infinite alternate;
+}
+
+@keyframes treasure-glow {
+    from { box-shadow: 0 0 5px #ffd700; }
+    to { box-shadow: 0 0 15px #ffd700, 0 0 25px #ffd700; }
+}
+
+.key-discovery {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(218, 165, 32, 0.1);
+    border-radius: 10px;
+}
+
+.golden-display {
+    margin-top: 15px;
+    padding: 15px;
+    background: #d4edda;
+    border-radius: 10px;
+    color: #155724;
+    font-weight: bold;
+}
+
+/* Game Area Interactive Styles */
+.treasure-vault {
+    background: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.treasure-vault h3 {
+    color: #8b4513;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.vault-chests {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.vault-chest {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+}
+
+.chest-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #daa520;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.key-tester {
+    background: #fff8dc;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.test-keys {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.key-slot {
+    width: 50px;
+    height: 50px;
+    background: #f0e68c;
+    border: 2px solid #daa520;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #8b4513;
+}
+
+.key-slot:hover {
+    background: #daa520;
+    color: white;
+    transform: scale(1.1);
+}
+
+.key-slot.tested {
+    background: #daa520;
+    color: white;
+    border-color: #b8860b;
+}
+
+.key-slot.working {
+    background: #28a745 !important;
+    color: white !important;
+    border-color: #1e7e34 !important;
+}
+
+.key-slot.shared {
+    background: #ffd700 !important;
+    color: #8b4513 !important;
+    border-color: #ff6b95 !important;
+    animation: treasure-bounce 0.5s ease;
+}
+
+@keyframes treasure-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.treasure-map {
+    background: rgba(218, 165, 32, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.treasure-map h4 {
+    color: #8b4513;
+    margin-bottom: 15px;
+}
+
+.treasure-found {
+    margin-top: 15px;
+    padding: 15px;
+    background: #d4edda;
+    border-radius: 10px;
+    color: #155724;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .game-header h1 {
+        font-size: 2em;
+    }
+    
+    .scrolls-display {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .scroll-number {
+        font-size: 3em;
+    }
+    
+    .treasure-input {
+        flex-direction: column;
+    }
+    
+    #answer-input {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .factor-boxes {
+        justify-content: center;
+    }
+}
